@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and wallet state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "city": { "type": "string" },
+        "walletBalanceToman": { "type": "integer" },
+        "loyaltyPoints": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "city", "walletBalanceToman", "createdAt", "updatedAt"]
+    },
+    "UserAddress": {
+      "title": "UserAddress",
+      "description": "Saved Iranian delivery address for a customer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "fullAddress": { "type": "string" },
+        "district": { "type": "string" },
+        "pelak": { "type": "string" },
+        "unit": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "fullAddress", "district", "defaultAddress", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Wallet and payment ledger entry for a user.",
+      "type": "object",
+      "properties": {
+        "amountToman": { "type": "integer" },
+        "type": { "type": "string", "enum": ["DEPOSIT", "ORDER_PAYMENT", "REFUND", "CASHBACK"] },
+        "title": { "type": "string" },
+        "jalaliDate": { "type": "string" },
+        "orderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["amountToman", "type", "title", "jalaliDate", "createdAt"]
+    },
+    "FavoriteRestaurant": {
+      "title": "FavoriteRestaurant",
+      "description": "Customer favorite restaurant bookmark.",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string" },
+        "restaurantName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["restaurantId", "restaurantName", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "In-app notification entry for a user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["ORDER", "PROMO", "SYSTEM"] },
+        "readStatus": { "type": "boolean" },
+        "jalaliTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "readStatus", "jalaliTime", "createdAt"]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Multi-vendor restaurant listing and settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "address": { "type": "string" },
+        "description": { "type": "string" },
+        "workingHours": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "deliveryFeeToman": { "type": "integer" },
+        "minOrderToman": { "type": "integer" },
+        "estimatedMinutes": { "type": "integer" },
+        "discountPercent": { "type": "integer" },
+        "commissionPercent": { "type": "integer" },
+        "acceptingOrders": { "type": "boolean" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "SUSPENDED"] },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "city", "district", "address", "workingHours", "rating", "reviewCount", "deliveryFeeToman", "minOrderToman", "estimatedMinutes", "discountPercent", "commissionPercent", "acceptingOrders", "approvalStatus", "imageKey", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Food dish with inventory and dynamic option descriptors.",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "ingredients": { "type": "string" },
+        "category": { "type": "string" },
+        "priceToman": { "type": "integer" },
+        "promoPriceToman": { "type": "integer" },
+        "stockCount": { "type": "integer" },
+        "available": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "imageKey": { "type": "string" },
+        "optionSpecs": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["restaurantId", "ownerId", "name", "category", "priceToman", "promoPriceToman", "stockCount", "available", "bestSeller", "imageKey", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Food order across customer, restaurant, courier, and admin lifecycle.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "restaurantId": { "type": "string" },
+        "restaurantName": { "type": "string" },
+        "restaurantOwnerId": { "type": "string" },
+        "courierId": { "type": "string" },
+        "courierName": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "deliveryDistrict": { "type": "string" },
+        "orderNotes": { "type": "string" },
+        "deliveryTimeSlot": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["ONLINE_GATEWAY", "WALLET", "CASH_ON_DELIVERY"] },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PENDING", "REFUNDED", "FAILED"] },
+        "gatewayRef": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "PENDING_RESTAURANT", "CONFIRMED", "PREPARING", "READY_FOR_COURIER", "COURIER_PICKED_UP", "ON_THE_WAY", "DELIVERED", "CANCELLED"] },
+        "cancellationReason": { "type": "string" },
+        "prepMinutes": { "type": "integer" },
+        "subtotalToman": { "type": "integer" },
+        "deliveryFeeToman": { "type": "integer" },
+        "discountToman": { "type": "integer" },
+        "totalToman": { "type": "integer" },
+        "commissionToman": { "type": "integer" },
+        "courierFeeToman": { "type": "integer" },
+        "couponCode": { "type": "string" },
+        "items": { "type": "array" },
+        "jalaliDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "restaurantId", "restaurantName", "restaurantOwnerId", "courierId", "deliveryAddress", "paymentMethod", "paymentStatus", "status", "prepMinutes", "subtotalToman", "deliveryFeeToman", "discountToman", "totalToman", "commissionToman", "courierFeeToman", "items", "jalaliDate", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review for a restaurant.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "restaurantId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "published": { "type": "boolean" },
+        "jalaliDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "restaurantId", "rating", "comment", "published", "jalaliDate", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "maxDiscountToman": { "type": "integer" },
+        "minOrderToman": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "ownerId": { "type": "string" },
+        "expiryJalali": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "discountPercent", "maxDiscountToman", "minOrderToman", "active", "ownerId", "expiryJalali", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support inquiry or dispute ticket.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED"] },
+        "adminReply": { "type": "string" },
+        "jalaliDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "subject", "message", "status", "jalaliDate", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and wallet balance."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/UserAddress" },
+      "description": "Customer saved addresses."
+    },
+    "/users/{userId}/wallet_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Customer wallet and payment transaction history."
+    },
+    "/users/{userId}/favorites/{restaurantId}": {
+      "schema": { "$ref": "#/entities/FavoriteRestaurant" },
+      "description": "Customer favorite restaurants."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Customer in-app notifications."
+    },
+    "/restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/Restaurant" },
+      "description": "Marketplace restaurants."
+    },
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Restaurant menu products."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer food orders tracked across restaurant and courier."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Published restaurant reviews."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Active discount coupons."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support tickets submitted by users."
+    }
+  }
+}

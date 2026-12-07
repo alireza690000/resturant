@@ -1,0 +1,6 @@
+{
+  "name": "نان و سفره",
+  "description": "پلتفرم جامع سفارش و ارسال غذا نان و سفره — اپلیکیشن مشتری، داشبورد رستوران، پنل پیک و مدیریت کل",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

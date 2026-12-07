@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">نان و سفره</string>
+    <string name="brand_slogan">نان و سفره – همیشه کنار سفره شما</string>
+    <string name="sign_in_with_google">ورود با حساب گوگل</string>
+    <string name="auth_subtitle">سفارش آنلاین غذا، مدیریت رستوران و ناوگان پیک هوشمند</string>
+    <string name="tab_home">خانه</string>
+    <string name="tab_discover">رستوران‌ها</string>
+    <string name="tab_cart">سبد خرید</string>
+    <string name="tab_orders">سفارش‌ها</string>
+    <string name="tab_profile">پروفایل</string>
+</resources>
